@@ -4,8 +4,9 @@
 
 MOOR has had no independent security review. The contracts, the `JoinSplit(32, 24)` circuit and the wallet library
 are real code, and the circuit's proving and verifying keys come from the completed public trusted setup in
-[moor-ceremony](https://github.com/moorcash/moor-ceremony). No MOOR pool, registry or governance contract is deployed
-on a main network yet. The `apps/api` backend still serves mock data. Treat everything here as experimental and use
+[moorcash-ceremony](https://github.com/moor-cash/moorcash-ceremony). MOOR is live on Robinhood Chain with a later version
+of the contracts than the one here ([verified source](https://repo.sourcify.dev/4663/0x00000000333a85a114daE0eC29c4A626caEcd1bd)).
+The `apps/api` backend still serves mock data. Treat everything here as experimental and use
 it at your own risk.
 
 What MOOR protects, what stays public and what you have to trust are described in

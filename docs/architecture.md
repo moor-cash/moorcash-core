@@ -25,7 +25,7 @@ compiled out of production builds.
 | `packages/shared`    | Domain types, zod schemas, fee schedule, mock policy                                                                                          | nothing internal                    |
 | `packages/crypto`    | Cryptography interfaces, suite registry, `MOCK_NOT_PRIVATE` suite                                                                             | `shared`                            |
 | `packages/circuits`  | Circom circuits (Poseidon2, Merkle membership) and their TypeScript reference; keys are test-only                                             | nothing internal                    |
-| `packages/shielded`  | Shielded-pool client: keys from a wallet signature, MOOR addresses, note encryption, scanning, join-split transactions; UNSAFE test keys only | `circuits`, `contracts`             |
+| `packages/shielded`  | Shielded-pool client: keys from a wallet signature, MOOR addresses, note encryption, scanning, join-split transactions; tests on UNSAFE keys  | `circuits`, `contracts`             |
 | `packages/wallet`    | Wallet adapters (EIP-1193, mock) and client-only key management interfaces                                                                    | `shared`                            |
 | `packages/sdk`       | Typed, validated client for the API                                                                                                           | `shared`                            |
 | `packages/contracts` | Foundry project: prototype contracts, tests, local-only deploy script                                                                         | nothing internal                    |
@@ -298,7 +298,8 @@ no token set, nobody can (ADR-0046). State lives in ERC-7201 namespaces checked 
   proofs and keeps the tree and nullifiers; vaults hold funds and keep the ADR-0002 `backed` counter. Verifier, vault
   list, caps, router and wrapped native coin are set at initialization, with no setter. The vault invariants are
   fuzzed.
-- `JoinSplitVerifier_UNSAFE_TEST_KEYS`: the generated Groth16 verifier with test keys, until the ceremony.
+- `JoinSplitVerifierV1`: the generated Groth16 verifier with the key of the public ceremony.
+  `JoinSplitVerifier_UNSAFE_TEST_KEYS` is the same with test keys, for tests only.
 - `RelayerRegistry`: relayer URLs and stakes, no admin, an unstake delay set at initialization.
 - `Governance`: the token-lock vote and timelock that alone can upgrade the four proxies (ADR-0046).
 - `MoorSwap` and `MoorLimit`: public swaps and limit orders, parked by ADR-0031 (kept with their tests, not deployed).

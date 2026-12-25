@@ -4,10 +4,13 @@ Solidity contracts for MOOR, built with Foundry.
 
 > Experimental. Use at your own risk. The parked public swap and limit-order contracts provide no privacy.
 >
-> **The shielded pool runs on UNSAFE test keys.** `src/verifiers/JoinSplitVerifier_UNSAFE_TEST_KEYS.sol` comes from a
+> **Not the contracts in use.** MOOR on Robinhood Chain runs a later version, whose source is verified on
+> [Sourcify](https://repo.sourcify.dev/4663/0x00000000333a85a114daE0eC29c4A626caEcd1bd).
+>
+> **The tests run on UNSAFE test keys.** `src/verifiers/JoinSplitVerifier_UNSAFE_TEST_KEYS.sol` comes from a
 > powers of tau with published entropy and no phase-2 contribution: anyone can forge a proof it accepts, and so move
-> anything a pool built on it holds. It exists for tests, Anvil and Base Sepolia. No production key exists until the
-> multi-party ceremony, and no real funds go in before the P3 review (ADR-0021 R1).
+> anything a pool built on it holds. It exists for tests, Anvil and Base Sepolia. `JoinSplitVerifierV1.sol` next to it
+> has the key of the finished public ceremony.
 
 > **Parked (ADR-0031, 2026-12-14).** Public mode is parked. `src/MoorSwap.sol`, `src/MoorLimit.sol`,
 > their deploy scripts (`script/DeploySwap.s.sol`, `script/DeployLimit.s.sol`) and `scripts/limit-keeper.mjs` stay
@@ -48,8 +51,8 @@ Solidity contracts for MOOR, built with Foundry.
 
 ## What is deliberately not here
 
-No batch execution, production verifier or trusted setup. The pool above is built against the ADR-0030 circuit
-interface (recorded, not frozen) and is not reviewed; its verifier runs on UNSAFE test keys. The Phase A prototypes
+No batch execution. The pool above is built against the ADR-0030 circuit interface and is not reviewed; its tests run
+on UNSAFE test keys. The Phase A prototypes
 (backing ledger, asset allowlist, verifier and fee registries) were removed on 2026-12-15: the pool never used them.
 
 No contract has an owner, admin, pause, freeze, seize, withdraw-only switch or token recovery function (ADR-0002,

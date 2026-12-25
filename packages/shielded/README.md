@@ -5,15 +5,15 @@ the pool, and building deposit, private send and withdrawal transactions with a 
 browser and in Node; nothing in `src/` uses a Node API (`tsconfig.runtime.json` typechecks `src/` without Node's
 types to keep it that way).
 
-Experimental. Nothing here has had the independent cryptographic review that must happen before real funds
-(ADR-0021 R1, ADR-0024). The only proving key that exists is the UNSAFE test key.
+Experimental. Nothing here has had an independent cryptographic review yet (ADR-0021 R1, ADR-0024). The caller supplies
+the proving key: the app uses the final one from the public setup ceremony, the tests here an UNSAFE test key.
 
 ## Real and test-only
 
 | Part                                                                       | Status                                                                                                                                                                     |
 | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Keys, addresses, note encryption, scanning, note selection, fees, calldata | The intended P1 implementation, following `p1-design-proposal.md` T2 to T4 and the ADRs below. Unreviewed.                                                                 |
-| Proving                                                                    | Real snarkjs Groth16 proofs of `JoinSplit(32)`, but only against the **UNSAFE test key** (2^16 test powers of tau, no ceremony). Anyone can forge proofs against that key. |
+| Proving                                                                    | Real snarkjs Groth16 proofs of `JoinSplit(32)`. The tests here use the **UNSAFE test key** (2^16 test powers of tau, no ceremony); anyone can forge proofs against it. |
 | `JoinSplitVerifier_UNSAFE_TEST_KEYS` and any Pool deployed on it           | Test only: local Anvil and Base Sepolia. Must never hold value.                                                                                                            |
 | `test/vectors.ts` signer                                                   | A throwaway key (the keccak hash of a public label) for known-answer vectors.                                                                                              |
 | `MemoryStore`, `IndexedDbStore`                                            | In memory, and sealed records in IndexedDB. Schema 2 (ADR-0030) clears a schema 1 database and scans again: its notes used the old commitment, which no new pool can hold. |

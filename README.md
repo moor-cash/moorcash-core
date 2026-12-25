@@ -3,14 +3,16 @@
 **The privacy layer for onchain finance.** Private by default, verifiable by design.
 
 MOOR is a multi-chain privacy protocol for onchain finance. It lets people hold, send, pay and swap digital assets
-without publishing their whole financial history. This repository, `moorcash/moor-core`, holds all of MOOR's
-production code: the backend, the smart contracts, the SDK, the wallet integrations, the cryptography interfaces
-and the web app.
+without publishing their whole financial history. MOOR is live on Robinhood Chain at [moor.cash](https://moor.cash).
+
+This repository holds the circuit in use, and earlier versions of the contracts, the wallet library and the web app.
+The app now lives in [moorcash-interface](https://github.com/moor-cash/moorcash-interface). The contracts on
+Robinhood Chain are a later version than the ones here; their source is verified on
+[Sourcify](https://repo.sourcify.dev/4663/0x00000000333a85a114daE0eC29c4A626caEcd1bd).
 
 > **Status: experimental, not reviewed.** The contracts, the `JoinSplit(32, 24)` circuit and the wallet library are
-> real, and the circuit's keys come from the completed public [trusted setup](https://github.com/moorcash/moor-ceremony).
-> Nothing has had an independent security review and no MOOR contract is deployed on a main network yet. Use it at
-> your own risk. See [What is real and what is not](#what-is-real-and-what-is-not).
+> real, and the circuit's keys come from the completed public [trusted setup](https://github.com/moor-cash/moorcash-ceremony).
+> Nothing has had an independent security review. Use it at your own risk. See [What is real and what is not](#what-is-real-and-what-is-not).
 
 ## Contents
 
@@ -33,12 +35,12 @@ and the web app.
 The app offers four actions on a private balance, all through one shielded pool per chain and one circuit. EVM
 chains come first, starting with Robinhood Chain.
 
-| Action       | What it does                                                         | State                                   |
-| ------------ | -------------------------------------------------------------------- | --------------------------------------- |
-| Deposit      | Moves tokens from a wallet into the private balance                  | Works on the local test chain           |
-| Private Send | Sends to a MOOR address without showing sender, recipient or amount  | Works on the local test chain           |
-| Withdraw     | Moves tokens out to any 0x address                                   | Works on the local test chain           |
-| Private Swap | Swaps one token for another inside the private balance, at any venue | Works on the local test chain and forks |
+| Action       | What it does                                                         | State                   |
+| ------------ | -------------------------------------------------------------------- | ----------------------- |
+| Deposit      | Moves tokens from a wallet into the private balance                  | Live on Robinhood Chain |
+| Private Send | Sends to a MOOR address without showing sender, recipient or amount  | Live on Robinhood Chain |
+| Withdraw     | Moves tokens out to any 0x address                                   | Live on Robinhood Chain |
+| Private Swap | Swaps one token for another inside the private balance, at any venue | Live on Robinhood Chain |
 
 ## Repository layout
 
@@ -69,8 +71,9 @@ depend on `shared`; the API never imports `crypto` or `wallet`. ESLint enforces 
 `apps/web` is the MOOR app, moved here from the design prototype once its design was approved. It is private
 only: deposit, Private Send to MOOR addresses, withdraw to a 0x wallet, Private Swap with an optional split
 of the output to MOOR addresses, History, wallet balances and Settings, on Base, Robinhood Chain, Ethereum,
-Arbitrum, Optimism and BNB Chain. No real chain has a MOOR pool yet, so on each one every screen stays visible and its
-primary button reads "Coming soon". The app shows no sample balances, relayers or flows; the only working pool is the local test chain below.
+Arbitrum, Optimism and BNB Chain. This copy is older than the one at moor.cash and knows no pool on a real chain, so on
+each one every screen stays visible and its primary button reads "Coming soon". The app shows no sample balances,
+relayers or flows; the only pool it works with is the local test chain below.
 
 ### The local test chain (developers only)
 
@@ -221,8 +224,8 @@ spend authority; `JoinSplitVerifierV1`, generated from the final key of the publ
 (keys from a wallet signature, MOOR addresses, note encryption, scanning, transaction building, browser proving);
 and the web app, whose private balance works end to end on the local test chain.
 
-**Not live yet:** no Pool, registry or governance contract is deployed on a main network, so every real chain in the
-app shows "Coming soon". Nothing has had an independent security review.
+**Live, from a later version:** the contracts on Robinhood Chain and the app at moor.cash (links at the top). The copies
+here are not the ones in use. Nothing has had an independent security review.
 
 **Still a mock:** the `apps/api` backend and the `crypto` package. The API's records are marked `mock: true`, the
 web app does not call it, and mock code labelled `MOCK_NOT_PRIVATE` refuses to run in a production build unless
