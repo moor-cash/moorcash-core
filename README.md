@@ -3,7 +3,8 @@
 **The privacy layer for onchain finance.** Private by default, verifiable by design.
 
 MOOR is a multi-chain privacy protocol for onchain finance. It lets people hold, send, pay and swap digital assets
-without publishing their whole financial history. MOOR is live on Robinhood Chain at [moor.cash](https://moor.cash).
+without publishing their whole financial history. It is built to run on every chain, and is live on Robinhood Chain
+today at [moor.cash](https://moor.cash).
 
 This repository holds the circuit in use, and earlier versions of the contracts, the wallet library and the web app.
 The app now lives in [moorcash-interface](https://github.com/moor-cash/moorcash-interface). The contracts on
@@ -32,8 +33,8 @@ Robinhood Chain are a later version than the ones here; their source is verified
 
 ## Products
 
-The app offers four actions on a private balance, all through one shielded pool per chain and one circuit. EVM
-chains come first, starting with Robinhood Chain.
+The app offers four actions on a private balance, all through one shielded pool per chain and one circuit. It
+starts with Robinhood Chain, and the aim is every chain.
 
 | Action       | What it does                                                         | State                   |
 | ------------ | -------------------------------------------------------------------- | ----------------------- |
